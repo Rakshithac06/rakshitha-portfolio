@@ -1574,3 +1574,447 @@ footer a:hover {
   color: #172033;
   font-weight: 700;
 }
+/* =========================================================
+   3D / NEON GLASS PORTFOLIO UPGRADE
+   Keeps the existing layout/content, adds a futuristic 3D layer.
+========================================================= */
+
+:root {
+  --primary: #7c5cff;
+  --primary-dark: #5b3fd1;
+  --dark: #f8fafc;
+  --dark-soft: #dbe7ff;
+  --text: #aab7d4;
+  --muted: #8290ad;
+  --light-bg: #080b18;
+  --blue-bg: rgba(124, 92, 255, 0.12);
+  --white: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+html {
+  background: #050713;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.16), transparent 24%),
+    radial-gradient(circle at 88% 22%, rgba(34, 211, 238, 0.12), transparent 22%),
+    radial-gradient(circle at 55% 85%, rgba(236, 72, 153, 0.10), transparent 25%),
+    #050713;
+  color: #f8fafc;
+}
+
+/* Ambient 3D light blobs */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(124, 92, 255, 0.18), transparent 14%),
+    radial-gradient(circle at 82% 30%, rgba(34, 211, 238, 0.13), transparent 13%),
+    radial-gradient(circle at 65% 78%, rgba(236, 72, 153, 0.10), transparent 16%);
+  filter: blur(32px);
+  animation: ambientFloat 14s ease-in-out infinite alternate;
+}
+
+/* Subtle futuristic grid */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(124, 92, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 92, 255, 0.07) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  background: rgba(5, 7, 19, 0.72) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.24);
+}
+
+.logo,
+.nav-links a {
+  color: #f8fafc !important;
+}
+
+.nav-links a:hover {
+  color: #9b8cff !important;
+}
+
+.nav-button {
+  background: linear-gradient(135deg, #7c5cff, #a855f7) !important;
+  box-shadow: 0 10px 28px rgba(124, 92, 255, 0.30);
+}
+
+.nav-button:hover {
+  background: linear-gradient(135deg, #8d73ff, #c084fc) !important;
+}
+
+/* All major sections become layered dark surfaces */
+.hero-section,
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.certifications-section,
+.education-section {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  color: #f8fafc;
+}
+
+.hero-section::before,
+.about-section::before,
+.skills-section::before,
+.experience-section::before,
+.projects-section::before,
+.certifications-section::before,
+.education-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(124, 92, 255, 0.10), transparent 24%),
+    radial-gradient(circle at 90% 75%, rgba(34, 211, 238, 0.07), transparent 22%),
+    linear-gradient(180deg, rgba(8, 11, 24, 0.92), rgba(5, 7, 19, 0.98));
+}
+
+.hero-section::after,
+.about-section::after,
+.skills-section::after,
+.experience-section::after,
+.projects-section::after,
+.certifications-section::after,
+.education-section::after {
+  content: "";
+  position: absolute;
+  inset: 12% 7%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.055), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Section typography */
+.section-heading h2,
+.about-section h2,
+.skills-section h2,
+.experience-section h2,
+.projects-section h2,
+.certifications-section h2,
+.education-section h2 {
+  color: #f8fafc !important;
+}
+
+.section-heading > p:not(.section-tag),
+.about-description,
+.skills-description,
+.education-intro,
+.experience-content > p:not(.experience-type),
+.project-body > p:not(.project-type),
+.certificate-content p,
+.education-card p:not(.education-label),
+.about-highlight p {
+  color: #9eabc5 !important;
+}
+
+/* Hero */
+.hero-content h1 {
+  color: #ffffff !important;
+  text-shadow: 0 0 35px rgba(124, 92, 255, 0.12);
+}
+
+.hero-content h1 span,
+.hero-content h2 span,
+.section-heading h2 span,
+.about-section h2 span,
+.education-section h2 span {
+  color: #8b75ff !important;
+  text-shadow: 0 0 22px rgba(124, 92, 255, 0.40);
+}
+
+.hero-content h2 {
+  color: #d6def0 !important;
+}
+
+.hero-description {
+  color: #aab7d4 !important;
+}
+
+.hero-badge,
+.hero-tech span {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(124, 92, 255, 0.25) !important;
+  color: #cdd6ec !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #6d50ff, #a855f7) !important;
+  box-shadow: 0 15px 40px rgba(124, 92, 255, 0.30) !important;
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(12px);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Hero visual gets a real 3D/glass treatment */
+.hero-visual {
+  perspective: 1100px;
+  filter: drop-shadow(0 35px 55px rgba(0, 0, 0, 0.30));
+}
+
+.visual-glow {
+  background:
+    radial-gradient(circle, rgba(124, 92, 255, 0.48), rgba(34, 211, 238, 0.12) 42%, transparent 70%) !important;
+  filter: blur(22px) !important;
+  animation: orbPulse 6s ease-in-out infinite;
+}
+
+.main-visual-card {
+  transform: rotateY(-10deg) rotateX(4deg) rotateZ(1deg);
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, rgba(20, 25, 48, 0.92), rgba(7, 10, 24, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    25px 35px 70px rgba(0, 0, 0, 0.40),
+    0 0 55px rgba(124, 92, 255, 0.13),
+    inset 0 1px rgba(255, 255, 255, 0.10);
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.main-visual-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,0.12), transparent 25%, transparent 72%, rgba(124,92,255,0.08));
+  mix-blend-mode: screen;
+}
+
+/* Glass cards across the portfolio */
+.about-highlight,
+.skills-category,
+.experience-content,
+.project-card,
+.certificate-card,
+.education-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform-style: preserve-3d;
+}
+
+.about-highlight:hover,
+.skills-category:hover,
+.experience-content:hover,
+.project-card:hover,
+.certificate-card:hover,
+.education-card:hover {
+  transform: translateY(-8px) rotateX(1deg) rotateY(-1deg) !important;
+  border-color: rgba(124, 92, 255, 0.45) !important;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.30),
+    0 0 32px rgba(124, 92, 255, 0.10),
+    inset 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+.about-highlight strong,
+.skills-category-content h3,
+.experience-content h3,
+.project-body h3,
+.certificate-content h3,
+.education-card h3,
+.education-content h3,
+.education-content h4 {
+  color: #f8fafc !important;
+}
+
+.skills-list span,
+.experience-tags span,
+.project-tags span,
+.education-details span {
+  background: rgba(124, 92, 255, 0.10) !important;
+  border-color: rgba(124, 92, 255, 0.20) !important;
+  color: #cbd5e1 !important;
+}
+
+.skills-list span:hover,
+.experience-tags span:hover,
+.project-tags span:hover {
+  background: rgba(124, 92, 255, 0.20) !important;
+  color: #ffffff !important;
+}
+
+/* Project visuals */
+.project-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-visual::before,
+.project-visual::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.project-visual::before {
+  width: 170px;
+  height: 170px;
+  right: -45px;
+  top: -55px;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.35), transparent 68%);
+  filter: blur(8px);
+}
+
+.project-visual::after {
+  width: 100px;
+  height: 100px;
+  left: 8%;
+  bottom: -55px;
+  background: rgba(34, 211, 238, 0.16);
+  filter: blur(15px);
+}
+
+.project-card {
+  perspective: 1000px;
+}
+
+.project-card:hover .project-visual {
+  transform: translateZ(12px);
+}
+
+/* Timeline / decorative lines */
+.experience-timeline::before {
+  background: linear-gradient(180deg, rgba(124, 92, 255, 0.15), #7c5cff, rgba(34, 211, 238, 0.10)) !important;
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.25);
+}
+
+.timeline-number,
+.skills-category-icon,
+.certificate-icon,
+.education-icon,
+.about-highlight > span {
+  background: rgba(124, 92, 255, 0.12) !important;
+  border: 1px solid rgba(124, 92, 255, 0.20);
+  box-shadow: 0 10px 30px rgba(124, 92, 255, 0.12);
+}
+
+/* Contact */
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.22), transparent 28%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.12), transparent 26%),
+    #070a18 !important;
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  left: 8%;
+  top: 10%;
+  border-radius: 50%;
+  background: rgba(124, 92, 255, 0.13);
+  filter: blur(70px);
+  animation: orbDrift 10s ease-in-out infinite alternate;
+}
+
+.contact-section h2,
+.contact-section > .contact-content > p:not(.section-tag) {
+  color: #f8fafc !important;
+}
+
+.github-button,
+.contact-primary {
+  background: linear-gradient(135deg, #7c5cff, #a855f7) !important;
+  box-shadow: 0 15px 40px rgba(124, 92, 255, 0.24);
+}
+
+.contact-secondary {
+  border-color: rgba(255,255,255,0.16) !important;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+}
+
+footer {
+  background: #03050d !important;
+  color: #8491ac !important;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+footer a {
+  color: #dbe4f7 !important;
+}
+
+/* Floating motion */
+@keyframes ambientFloat {
+  0% { transform: translate3d(-1%, -1%, 0) scale(1); }
+  50% { transform: translate3d(1%, 1%, 0) scale(1.03); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.06); }
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: rotateY(-10deg) rotateX(4deg) rotateZ(1deg) translateY(0); }
+  50% { transform: rotateY(-7deg) rotateX(2deg) rotateZ(1deg) translateY(-10px); }
+}
+
+@keyframes orbDrift {
+  from { transform: translate3d(-15px, 0, 0) scale(0.95); }
+  to { transform: translate3d(35px, 25px, 0) scale(1.10); }
+}
+
+/* Accessibility / performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
