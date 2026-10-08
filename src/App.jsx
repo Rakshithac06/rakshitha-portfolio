@@ -783,7 +783,7 @@ function App() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/rakshitha-c-23/"
+                href=" https://www.linkedin.com/in/rakshitha-c-23a692257 "
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact-secondary"
