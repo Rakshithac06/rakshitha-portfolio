@@ -606,6 +606,48 @@ function App() {
               </div>
             </article>
 
+            
+            {/* HELMET DETECTION */}
+            <article className="project-card">
+              <div className="project-visual ai-visual">
+                <span className="visual-label">COMPUTER VISION</span>
+
+                <div className="ai-symbol">🪖</div>
+
+                <div className="wave"></div>
+              </div>
+
+              <div className="project-body">
+                <p className="project-type">
+                  AI / ML PROJECT
+                </p>
+
+                <h3>Helmet Detection</h3>
+
+                <p>
+                  A computer vision project designed to detect helmet usage
+                  and support road safety monitoring using AI-based
+                  image analysis.
+                </p>
+
+                <div className="project-tags">
+                  <span>Python</span>
+                  <span>Computer Vision</span>
+                  <span>AI / ML</span>
+                </div>
+
+                <a
+                  href="https://github.com/Rakshithac06/helmet-detection"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link"
+                >
+                  View on GitHub →
+                </a>
+              </div>
+            </article>
+
+
           </div>
 
           <div className="github-area">
